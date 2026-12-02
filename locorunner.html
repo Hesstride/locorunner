@@ -3948,7 +3948,7 @@ async function onbGenerateFirst(){
     const res=await fetchIA(apiUrl(),{
       method:'POST',
       headers:apiHeaders(getApiKey()),
-      body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:900,system:sys,messages:[{role:'user',content:user}]})
+      body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:6000,output_config:{effort:'low'},system:sys,messages:[{role:'user',content:user}]})
     });
     trackUsage(res);
     const data=await res.json();
@@ -10753,7 +10753,7 @@ ${getIdioma()==='es'?'Responde en español de España (castellano peninsular): u
     const res=await fetchIA(apiUrl(),{
       method:'POST',
       headers:apiHeaders(apiKey),
-      body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:600,messages:[{role:'user',content:prompt}]})
+      body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:4000,output_config:{effort:'low'},messages:[{role:'user',content:prompt}]})
     });
     trackUsage(res);
     const data=await res.json();
@@ -11016,7 +11016,7 @@ REGLAS CRÍTICAS:
   fetchIA(apiUrl(), {
     method:'POST',
     headers: apiHeaders(apiKey),
-    body: JSON.stringify({model:'claude-sonnet-5-5', max_tokens:900, messages:[{role:'user',content:prompt}]})
+    body: JSON.stringify({model:'claude-sonnet-5-5', max_tokens:6000, output_config:{effort:'low'}, messages:[{role:'user',content:prompt}]})
   })
   .then(r=>{ trackUsage(r); return r.json(); })
   .then(data=>{
@@ -11401,7 +11401,7 @@ async function sendMsg(){
     const res=await fetchIA(apiUrl(),{
       method:'POST',
       headers:apiHeaders(apiKey),
-      body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:snapshotImgs.length>0?2300:1800,system:sys,messages})
+      body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:snapshotImgs.length>0?10000:8000,output_config:{effort:'low'},system:sys,messages})
     });
     trackUsage(res);
     const data=await res.json();
@@ -12074,7 +12074,7 @@ Fechas exactas: ${week.map(w=>w.date).join(', ')}. "ritmo" es el ritmo objetivo 
     const res=await fetchIA(apiUrl(),{
       method:'POST',
       headers:apiHeaders(apiKey),
-      body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:3300,system:sys,messages:msgs})
+      body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:16000,output_config:{effort:'medium'},system:sys,messages:msgs})
     });
     trackUsage(res);
     const data=await res.json();
@@ -12468,7 +12468,7 @@ Al final, DESPUÉS de todo el texto anterior, añade este bloque en una sola lí
     const res = await fetchIA(apiUrl(), {
       method:'POST',
       headers:apiHeaders(apiKey),
-      body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:2800,system:sys,messages:messagesForPlan})
+      body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:12000,output_config:{effort:'medium'},system:sys,messages:messagesForPlan})
     });
     trackUsage(res);
     const data=await res.json();
